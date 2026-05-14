@@ -1,0 +1,22 @@
+bin/
+obj/
+publish/
+publish-musl/
+
+# dotnet artefacts that occasionally creep in
+*.user
+*.suo
+.vs/
+
+# Scratch / sandbox data — never check this in
+altmount-data/
+nzbdav-data/
+*.tgz
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Migrator runtime output
+migration-map.json
+rewrite-plan.csv
+*.pre-history-wipe-*

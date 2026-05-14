@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Migrator</RootNamespace>
+  </PropertyGroup>
+
+  <!--
+    Publish profile defaults — apply when `dotnet publish` runs without an
+    explicit profile. Produces a single self-contained executable. Trimming
+    is OFF because EF Core's model building uses reflection, which trim
+    warnings flag as unsafe. The binary is ~40 MB and works on any matching
+    libc linux box without a dotnet runtime install.
+
+    Usage:
+      dotnet publish -c Release -r linux-x64       -o ./publish        # glibc (host)
+      dotnet publish -c Release -r linux-musl-x64  -o ./publish-musl   # alpine pods
+  -->
+  <PropertyGroup Condition="'$(_IsPublishing)' == 'true'">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <DebugType>embedded</DebugType>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.5" />
+    <PackageReference Include="Spectre.Console" Version="0.49.1" />
+    <PackageReference Include="Spectre.Console.Cli" Version="0.49.1" />
+  </ItemGroup>
+
+</Project>
